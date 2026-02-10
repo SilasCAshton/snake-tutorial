@@ -1,10 +1,8 @@
-with Noki;
+with Noki; use Noki;
 with GNAT.OS_Lib;
+with Snake; use Snake;
 
 procedure Snake_Game is
-
-   package N renames Noki;
-   use N;
 
    type Game_State_T is (Welcome, Play, Game_Over, Undefined);
    Game_State : Game_State_T := Welcome;
@@ -24,6 +22,12 @@ begin
             end if;
          when Play =>
             Log ("Playing");
+            Draw (Tongue_Pix);
+            Draw (Head_Pix);
+            Draw (Torso_Pix);
+            Draw (Torso_Pix);
+            Draw (Torso_Pix);
+            Draw (Torso_Pix);
             Game_State := Game_Over;
          when Game_Over =>
             Log ("Game Over!");
