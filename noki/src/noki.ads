@@ -1,3 +1,5 @@
+with Ada.Containers.Vectors;
+
 package Noki is
 
    subtype WWChar_T is Wide_Wide_Character;  -- Unicode characters (less verbose)
@@ -47,5 +49,30 @@ package Noki is
    function "+" (P : Pixel_T) return WWStr_T;
 
    procedure Draw (P : Pixel_T);
+
+   package Pixels_N_Vecs is new
+      Ada.Containers.Vectors
+         (Index_Type => Natural,
+          Element_Type => Pixel_T);
+
+   use Pixels_N_Vecs;
+
+   subtype Pixels_n_T is Pixels_N_Vecs.Vector;
+
+   package Pixels_NxM_Vecs is new
+      Ada.Containers.Vectors
+         (Index_Type   => Natural,
+          Element_Type => Pixels_N_T);
+   
+   use Pixels_NxM_Vecs;
+   
+   subtype Pixels_NxM_T is Pixels_NxM_Vecs.Vector;
+
+   subtype Texture_T is Pixels_NxM_T;
+
+   Black     : Color_T := (0, 0, 0);
+   Empty_Pix : Pixel_T := (Black, Black, ' ', False);
+
+   procedure Render (T : Texture_T);
 
 end Noki;

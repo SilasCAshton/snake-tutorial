@@ -8,6 +8,10 @@ procedure Snake_Game is
    Game_State : Game_State_T := Welcome;
    Input_Task : Input_Task_T;
 
+   Player : Texture_T := [[Tongue_Pix, Head_Pix, Empty_Pix],
+                          [Empty_Pix, Torso_Pix, Empty_Pix], 
+                          [Empty_pix, Torso_Pix, Torso_Pix]];
+
 begin
    loop 
       exit when Input_Cmd.Get = Quit;
@@ -21,13 +25,7 @@ begin
                Input_Cmd.Reset;
             end if;
          when Play =>
-            Log ("Playing");
-            Draw (Tongue_Pix);
-            Draw (Head_Pix);
-            Draw (Torso_Pix);
-            Draw (Torso_Pix);
-            Draw (Torso_Pix);
-            Draw (Torso_Pix);
+            Render (Player);
             Game_State := Game_Over;
          when Game_Over =>
             Log ("Game Over!");
